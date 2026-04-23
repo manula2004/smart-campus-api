@@ -1,8 +1,10 @@
 package com.smartcampus.application;
 
 import com.smartcampus.mapper.GlobalExceptionMapper;
+import com.smartcampus.mapper.LinkedResourceNotFoundExceptionMapper;
 import com.smartcampus.resource.DiscoveryResource;
 import com.smartcampus.resource.RoomResource;
+import com.smartcampus.resource.SensorResource;
 import java.util.HashSet;
 import java.util.Set;
 import javax.ws.rs.ApplicationPath;
@@ -16,7 +18,9 @@ public class SmartCampusApplication extends Application {
         Set<Class<?>> classes = new HashSet<>();
         classes.add(DiscoveryResource.class);
         classes.add(RoomResource.class);
+        classes.add(SensorResource.class);
         classes.add(GlobalExceptionMapper.class);
+        classes.add(LinkedResourceNotFoundExceptionMapper.class);
         return classes;
     }
 }
