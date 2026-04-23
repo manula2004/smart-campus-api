@@ -1,5 +1,6 @@
 package com.smartcampus.application;
 
+import com.smartcampus.filter.LoggingFilter;
 import com.smartcampus.mapper.GlobalExceptionMapper;
 import com.smartcampus.mapper.LinkedResourceNotFoundExceptionMapper;
 import com.smartcampus.mapper.RoomNotEmptyExceptionMapper;
@@ -18,13 +19,19 @@ public class SmartCampusApplication extends Application {
     @Override
     public Set<Class<?>> getClasses() {
         Set<Class<?>> classes = new HashSet<>();
+        
         classes.add(DiscoveryResource.class);
         classes.add(RoomResource.class);
         classes.add(SensorResource.class);
-        classes.add(GlobalExceptionMapper.class);
-        classes.add(LinkedResourceNotFoundExceptionMapper.class);
+        
         classes.add(RoomNotEmptyExceptionMapper.class);
+        classes.add(LinkedResourceNotFoundExceptionMapper.class);
         classes.add(SensorUnavailableExceptionMapper.class);
+        classes.add(NotFoundExceptionMapper.class);
+        classes.add(GlobalExceptionMapper.class);
+        
+        classes.add(LoggingFilter.class);
+        
         return classes;
     }
 }
