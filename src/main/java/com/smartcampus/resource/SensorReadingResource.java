@@ -1,6 +1,7 @@
 package com.smartcampus.resource;
 
 import com.smartcampus.dao.GenericDAO;
+import com.smartcampus.exception.SensorUnavailableException;
 import com.smartcampus.model.Sensor;
 import com.smartcampus.model.SensorReading;
 import java.util.Collection;
@@ -39,12 +40,19 @@ public class SensorReadingResource {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
 
+        if ("MAINTENANCE".equalsIgnoreCase(sensor.getStatus())) {
+            throw new SensorUnavailableException("Sensor " + sensorId + " is currently under MAINTENANCE.");
+        }
+
+        // Complete reading details
         reading.setId(UUID.randomUUID().toString());
         reading.setSensorId(sensorId);
         reading.setTimestamp(System.currentTimeMillis());
 
+        // Save reading
         readingDAO.save(reading);
 
+        // Update sensor current value
         sensor.setCurrentValue(reading.getValue());
         sensorDAO.save(sensor);
 
