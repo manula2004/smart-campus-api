@@ -5,6 +5,7 @@ import com.smartcampus.mapper.GlobalExceptionMapper;
 import com.smartcampus.mapper.LinkedResourceNotFoundExceptionMapper;
 import com.smartcampus.mapper.RoomNotEmptyExceptionMapper;
 import com.smartcampus.mapper.SensorUnavailableExceptionMapper;
+import com.smartcampus.mapper.NotFoundExceptionMapper;
 import com.smartcampus.resource.DiscoveryResource;
 import com.smartcampus.resource.RoomResource;
 import com.smartcampus.resource.SensorResource;
