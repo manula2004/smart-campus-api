@@ -1,5 +1,6 @@
 package com.smartcampus.application;
 
+import com.smartcampus.mapper.GlobalExceptionMapper;
 import com.smartcampus.resource.DiscoveryResource;
 import com.smartcampus.resource.RoomResource;
 import java.util.HashSet;
@@ -15,6 +16,7 @@ public class SmartCampusApplication extends Application {
         Set<Class<?>> classes = new HashSet<>();
         classes.add(DiscoveryResource.class);
         classes.add(RoomResource.class);
+        classes.add(GlobalExceptionMapper.class);
         return classes;
     }
 }
