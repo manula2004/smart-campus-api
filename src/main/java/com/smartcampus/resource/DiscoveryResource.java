@@ -8,13 +8,14 @@ import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
-@Path("/")
+@Path("")
 public class DiscoveryResource {
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Response discover() {
         Map<String, Object> info = new HashMap<>();
+        info.put("api_name", "Smart Campus Sensor & Room Management API");
         info.put("version", "1.0");
         info.put("contact", "admin@smartcampus.ac.uk");
         

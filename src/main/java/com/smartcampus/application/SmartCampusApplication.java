@@ -5,7 +5,7 @@ import com.smartcampus.mapper.GlobalExceptionMapper;
 import com.smartcampus.mapper.LinkedResourceNotFoundExceptionMapper;
 import com.smartcampus.mapper.RoomNotEmptyExceptionMapper;
 import com.smartcampus.mapper.SensorUnavailableExceptionMapper;
-import com.smartcampus.mapper.NotFoundExceptionMapper;
+import com.smartcampus.mapper.ApiNotFoundMapper;
 import com.smartcampus.resource.DiscoveryResource;
 import com.smartcampus.resource.RoomResource;
 import com.smartcampus.resource.SensorResource;
@@ -28,7 +28,7 @@ public class SmartCampusApplication extends Application {
         classes.add(RoomNotEmptyExceptionMapper.class);
         classes.add(LinkedResourceNotFoundExceptionMapper.class);
         classes.add(SensorUnavailableExceptionMapper.class);
-        classes.add(NotFoundExceptionMapper.class);
+        classes.add(ApiNotFoundMapper.class);
         classes.add(GlobalExceptionMapper.class);
         
         classes.add(LoggingFilter.class);
